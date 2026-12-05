@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NUSANTARA ANTARIKSA — Survei Laut Bintang</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene" width="1280" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="tb" id="tb-day">HARI 1/7</div>
+      <div class="tb warn" id="tb-clock">01:30</div>
+      <div class="tb">BAHAN BAKAR <b id="tb-fuel">500u</b><span class="bar"><i id="tb-fuelbar"></i></span><span id="tb-range">~1.100 km</span></div>
+      <div class="tb">KREDIT <b id="tb-credits">200 cr</b></div>
+      <div class="tb">KARGO <b id="tb-cargo">0/12</b></div>
+      <div class="tb">KUOTA <b id="tb-quota">0%</b><span class="bar"><i id="tb-quotabar"></i></span></div>
+      <div class="tb">SKOR <b id="tb-score">0</b></div>
+      <div class="tb">HULL <b id="tb-hull">100%</b></div>
+    </div>
+
+    <div id="leftpanel">
+      <h3>NAV-COM</h3>
+      <div id="nav-target">TARGET: —</div>
+      <div id="nav-dist">JARAK: —</div>
+      <div id="nav-speed">KECEPATAN: 0 m/s</div>
+      <div id="nav-heading">ARAH: 0°</div>
+      <div id="nav-scan">SCAN: SIAP (E)</div>
+      <div id="nav-fueleach">—</div>
+      <button id="btn-scan" type="button">SCAN [E]</button>
+      <button id="btn-survey" type="button">SURVEI / DOCK [F]</button>
+      <button id="btn-map" type="button">PETA SEKTOR [M]</button>
+      <button id="btn-mute" type="button">SUARA: ON</button>
+    </div>
+
+    <div id="rightpanel">
+      <h3>LOG PENEMUAN <span id="log-count">0</span></h3>
+      <div id="log-list"></div>
+    </div>
+
+    <div id="bottombar">
+      <span id="msg">WASD/←↑→↓ terbang · E scan · F survei/docking · M peta</span>
+      <span id="event-banner"></span>
+    </div>
+
+    <div id="banner" class="hidden"></div>
+
+    <div id="survey-progress" class="hidden"><div id="survey-label">MENYURVEI…</div><div class="bar big"><i id="survey-bar"></i></div></div>
+  </div>
+
+  <div id="mapOverlay" class="hidden">
+    <h2>PETA SEKTOR — LAUT BANDA</h2>
+    <canvas id="mapCanvas" width="860" height="560"></canvas>
+    <div id="map-legend">Klik planet untuk memilih target · [M] / [Esc] tutup · Garis = rute ke target · Angka = biaya bahan bakar (u)</div>
+  </div>
+
+  <div id="stationPanel" class="hidden">
+    <h2>PELABUHAN CENDRAWASIH</h2>
+    <div id="station-info"></div>
+    <button id="btn-sell" type="button">JUAL SEMUA KARGO [G]</button>
+    <button id="btn-fuel" type="button">ISI BAHAN BAKAR [R]</button>
+    <button id="btn-repair" type="button">PERBAIKI HULL +25% (40 cr) [H]</button>
+    <button id="btn-leave" type="button">LEPAS LANDAS [Esc]</button>
+  </div>
+
+  <div id="titleScreen">
+    <div class="title-inner">
+      <div class="kicker">MAKE.FUN · SURVEI ANTARIKSA · TAHUN 2147</div>
+      <h1>NUSANTARA<br>ANTARIKSA</h1>
+      <div class="subtitle">SURVEI LAUT BINTANG — 7 EKSPEDISI · 10 DUNIA · 4 SUMBER DAYA</div>
+      <p class="brief">Kapal survei <b>SV Nusa Bintang</b> memetakan Sektor Laut Banda. Bahan bakar terbatas:
+      setiap dorongan mesin membakarnya, setiap planet yang di-scan bisa jadi harta — atau bahaya.
+      Survei, jual kargo di pelabuhan, isi bahan bakar, kejar kuota sebelum jam habis.</p>
+      <div class="howto">
+        <div><b>WASD / ←↑→↓</b> — terbang (mesin pakai bahan bakar)</div>
+        <div><b>E</b> — scan planet terdekat (jangkauan 520 km)</div>
+        <div><b>F</b> — survei planet / docking stasiun</div>
+        <div><b>G</b> — jual kargo · <b>R</b> — isi bahan bakar</div>
+        <div><b>M</b> — peta sektor · <b>P</b> — jeda</div>
+      </div>
+      <div class="title-btns">
+        <button id="btn-campaign" type="button">▶ MULAI KAMPANYE 7 HARI</button>
+        <button id="btn-free" type="button">SURVEI BEBAS (TANPA JAM)</button>
+      </div>
+      <div class="title-foot">10 dunia bernama · 4 sumber daya · 8 peristiwa sektor · log penemuan lengkap · tanpa jaringan</div>
+    </div>
+  </div>
+
+  <div id="debriefScreen" class="hidden">
+    <div class="panel">
+      <h2 id="debrief-title">LAPORAN HARI 1</h2>
+      <div id="debrief-stars"></div>
+      <div id="debrief-body"></div>
+      <button id="btn-next" type="button">LANJUT ▶</button>
+    </div>
+  </div>
+
+  <div id="eventScreen" class="hidden">
+    <div class="panel">
+      <h2>PERISTIWA SEKTOR — PILIH 1 DARI 3</h2>
+      <div id="event-cards"></div>
+    </div>
+  </div>
+
+  <div id="finalScreen" class="hidden">
+    <div class="panel">
+      <h2 id="final-title">KAMPANYE SELESAI</h2>
+      <div id="final-stars"></div>
+      <div id="final-body"></div>
+      <button id="btn-again" type="button">MAIN LAGI</button>
+      <button id="btn-free2" type="button">SURVEI BEBAS</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

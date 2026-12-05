@@ -1,0 +1,111 @@
+/* style.css — NUSANTARA ANTARIKSA: deep indigo space, teal + orange identity. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: #04060f; overflow: hidden; }
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #e2e8f0; }
+#app { position: relative; width: 1280px; height: 720px; margin: 0 auto; background: #070b1e; overflow: hidden; }
+#scene { position: absolute; inset: 0; width: 1280px; height: 720px; display: block; }
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+#hud button { pointer-events: auto; }
+#topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 44px;
+  display: flex; align-items: center; gap: 14px; padding: 0 12px;
+  background: linear-gradient(180deg, rgba(4,8,20,.92), rgba(4,8,20,.55));
+  border-bottom: 1px solid rgba(45,212,191,.45); font-size: 13px; letter-spacing: .4px;
+}
+.tb b { color: #fbbf24; font-size: 14px; }
+.tb.warn b { color: #f87171; }
+.bar { display: inline-block; width: 64px; height: 8px; background: #1e293b; border: 1px solid #475569; border-radius: 4px; vertical-align: middle; margin-left: 5px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, #0ea5e9, #2dd4bf); width: 100%; }
+.bar.big { width: 320px; height: 12px; }
+#tb-quotabar { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+#tb-range { color: #7dd3fc; font-size: 12px; margin-left: 6px; }
+
+#leftpanel, #rightpanel {
+  position: absolute; top: 54px; width: 228px; padding: 10px 12px;
+  background: rgba(4,10,26,.82); border: 1px solid rgba(45,212,191,.35); border-radius: 8px;
+  font-size: 13px; line-height: 1.65;
+}
+#leftpanel { left: 10px; }
+#rightpanel { right: 10px; width: 252px; max-height: 420px; overflow: hidden; }
+#leftpanel h3, #rightpanel h3 { color: #2dd4bf; font-size: 13px; letter-spacing: 1.5px; margin-bottom: 6px; border-bottom: 1px solid rgba(45,212,191,.3); padding-bottom: 4px; }
+#log-list { font-size: 12px; line-height: 1.5; }
+#log-list .le { padding: 3px 0; border-bottom: 1px dashed rgba(148,163,184,.25); }
+#log-list .le b { color: #fbbf24; }
+#log-list .le.event { color: #c4b5fd; }
+#log-list .le.gold { color: #fde68a; }
+#leftpanel button, #stationPanel button, .title-btns button, .panel button {
+  display: block; width: 100%; margin-top: 8px; padding: 8px 10px;
+  background: #0e7490; color: #ecfeff; border: 1px solid #2dd4bf; border-radius: 6px;
+  font-size: 13px; font-weight: 700; letter-spacing: .6px; cursor: pointer;
+}
+#leftpanel button:hover, #stationPanel button:hover, .panel button:hover { background: #0891b2; }
+#btn-mute { background: #334155 !important; border-color: #64748b !important; }
+
+#bottombar {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 34px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+  background: linear-gradient(0deg, rgba(4,8,20,.92), rgba(4,8,20,.5));
+  border-top: 1px solid rgba(45,212,191,.35); font-size: 12.5px; color: #94a3b8;
+}
+#event-banner { color: #c4b5fd; font-weight: 700; }
+
+#banner {
+  position: absolute; top: 120px; left: 50%; transform: translateX(-50%);
+  padding: 14px 34px; text-align: center;
+  background: rgba(4,10,26,.88); border: 2px solid #fbbf24; border-radius: 10px;
+  color: #fde68a; font-size: 26px; font-weight: 900; letter-spacing: 2px;
+  box-shadow: 0 0 40px rgba(251,191,36,.35); white-space: nowrap;
+}
+#banner small { display: block; font-size: 14px; color: #e2e8f0; letter-spacing: .5px; margin-top: 4px; }
+#survey-progress { position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%); text-align: center; font-size: 13px; font-weight: 700; color: #a5f3fc; }
+
+/* ---------- Overlays ---------- */
+#mapOverlay, #stationPanel, #debriefScreen, #eventScreen, #finalScreen {
+  position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; background: rgba(3,6,16,.86);
+}
+#mapOverlay h2, .panel h2 { color: #2dd4bf; letter-spacing: 2px; margin-bottom: 12px; font-size: 22px; }
+#mapCanvas { border: 1px solid rgba(45,212,191,.5); border-radius: 8px; background: #05081a; }
+#map-legend { margin-top: 10px; color: #94a3b8; font-size: 13px; }
+#stationPanel { justify-content: center; }
+#stationPanel .panel, .panel { background: rgba(7,13,32,.95); border: 1px solid rgba(45,212,191,.5); border-radius: 12px; padding: 26px 34px; min-width: 560px; max-width: 720px; }
+#station-info { font-size: 15px; line-height: 1.9; margin-bottom: 8px; }
+#station-info b { color: #fbbf24; }
+#debrief-body, #final-body { font-size: 15px; line-height: 2; }
+#debrief-body b, #final-body b { color: #fbbf24; }
+#debrief-stars, #final-stars { font-size: 34px; letter-spacing: 6px; color: #fbbf24; margin: 4px 0 10px; }
+#event-cards { display: flex; gap: 14px; }
+.event-card {
+  width: 210px; padding: 16px; border: 2px solid #0e7490; border-radius: 10px;
+  background: #0a1430; cursor: pointer; text-align: center;
+}
+.event-card:hover { border-color: #fbbf24; background: #12204a; }
+.event-card h3 { color: #fbbf24; font-size: 15px; margin-bottom: 8px; letter-spacing: 1px; }
+.event-card p { font-size: 13.5px; line-height: 1.55; color: #cbd5e1; }
+
+/* ---------- Title ---------- */
+#titleScreen {
+  position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 30% 20%, rgba(14,116,144,.45), transparent 55%),
+              radial-gradient(ellipse at 75% 80%, rgba(249,115,22,.28), transparent 50%),
+              linear-gradient(180deg, #05081a, #070b1e 60%, #0a1230);
+}
+.title-inner { width: 860px; text-align: center; padding: 20px; }
+.kicker { color: #2dd4bf; letter-spacing: 4px; font-size: 13px; font-weight: 700; }
+#titleScreen h1 {
+  font-size: 74px; line-height: .95; letter-spacing: 4px; margin: 10px 0 8px;
+  background: linear-gradient(90deg, #67e8f9, #2dd4bf 40%, #fbbf24 75%, #fb923c);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.subtitle { color: #fbbf24; letter-spacing: 2.5px; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+.brief { font-size: 15.5px; line-height: 1.7; color: #cbd5e1; max-width: 720px; margin: 0 auto 14px; }
+.brief b { color: #a5f3fc; }
+.howto { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; text-align: left; max-width: 640px; margin: 0 auto 16px; font-size: 13.5px; color: #94a3b8; }
+.howto b { color: #e2e8f0; }
+.title-btns { display: flex; gap: 14px; justify-content: center; }
+.title-btns button { width: auto; padding: 13px 26px; font-size: 15px; }
+#btn-free { background: #1e293b !important; border-color: #64748b !important; }
+.title-foot { margin-top: 16px; color: #64748b; font-size: 12.5px; letter-spacing: .5px; }
